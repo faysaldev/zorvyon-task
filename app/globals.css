@@ -1,8 +1,109 @@
 @import "tailwindcss";
 
+/* ============================================
+   DESIGN SYSTEM — Zorvyn Finance Dashboard
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b0d14;
+  --foreground: #f1f5f9;
+  --sidebar-bg: rgba(11, 13, 20, 0.95);
+  --header-bg: rgba(11, 13, 20, 0.85);
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Select */
+  --select-bg: rgba(255, 255, 255, 0.04);
+  --select-border: rgba(255, 255, 255, 0.08);
+  --select-border-hover: rgba(255, 255, 255, 0.15);
+  --select-dropdown-bg: #151823;
+  --select-option-hover: rgba(255, 255, 255, 0.06);
+  --select-option-active-bg: rgba(139, 92, 246, 0.12);
+  --select-option-active-text: #c4b5fd;
+
+  /* Modal */
+  --modal-backdrop: rgba(0, 0, 0, 0.7);
+  --modal-card-bg: rgba(21, 24, 35, 0.95);
+  --modal-card-border: rgba(255, 255, 255, 0.08);
+  --modal-close-hover: rgba(255, 255, 255, 0.06);
+
+  /* Input */
+  --input-bg: rgba(255, 255, 255, 0.04);
+  --input-border: rgba(255, 255, 255, 0.08);
+  --input-border-hover: rgba(255, 255, 255, 0.15);
+
+  /* Button secondary */
+  --btn-secondary-bg: rgba(255, 255, 255, 0.06);
+  --btn-secondary-border: rgba(255, 255, 255, 0.08);
+  --btn-secondary-text: #cbd5e1;
+  --btn-secondary-hover-bg: rgba(255, 255, 255, 0.1);
+
+  /* Sidebar */
+  --sidebar-nav-hover: rgba(255, 255, 255, 0.04);
+  --sidebar-active-text: #ffffff;
+  --sidebar-inactive-text: #94a3b8;
+  --sidebar-user-name: #ffffff;
+
+  /* Misc */
+  --divider: rgba(255, 255, 255, 0.06);
+  --hover-row: rgba(255, 255, 255, 0.02);
+  --sort-btn-bg: rgba(255, 255, 255, 0.04);
+  --sort-btn-border: rgba(255, 255, 255, 0.08);
+  --sort-btn-hover: rgba(255, 255, 255, 0.08);
+  --pagination-hover: rgba(255, 255, 255, 0.06);
+}
+
+.light {
+  --background: #f5f7fb;
+  --foreground: #0f172a;
+  --sidebar-bg: rgba(255,255,255,0.97);
+  --header-bg: rgba(255,255,255,0.92);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  /* Select  */
+  --select-bg: rgba(255,255,255,0.9);
+  --select-border: rgba(0, 0, 0, 0.1);
+  --select-border-hover: rgba(0, 0, 0, 0.2);
+  --select-dropdown-bg: #ffffff;
+  --select-option-hover: rgba(0, 0, 0, 0.04);
+  --select-option-active-bg: rgba(139, 92, 246, 0.08);
+  --select-option-active-text: #7c3aed;
+
+  /* Modal */
+  --modal-backdrop: rgba(15, 23, 42, 0.45);
+  --modal-card-bg: rgba(255, 255, 255, 0.97);
+  --modal-card-border: rgba(0, 0, 0, 0.08);
+  --modal-close-hover: rgba(0, 0, 0, 0.05);
+
+  /* Input */
+  --input-bg: rgba(255, 255, 255, 0.8);
+  --input-border: rgba(0, 0, 0, 0.1);
+  --input-border-hover: rgba(0, 0, 0, 0.2);
+
+  /* Button secondary */
+  --btn-secondary-bg: rgba(0, 0, 0, 0.04);
+  --btn-secondary-border: rgba(0, 0, 0, 0.1);
+  --btn-secondary-text: #334155;
+  --btn-secondary-hover-bg: rgba(0, 0, 0, 0.08);
+
+  /* Sidebar */
+  --sidebar-nav-hover: rgba(0, 0, 0, 0.04);
+  --sidebar-active-text: #0f172a;
+  --sidebar-inactive-text: #64748b;
+  --sidebar-user-name: #0f172a;
+
+  /* Misc */
+  --divider: rgba(0, 0, 0, 0.06);
+  --hover-row: rgba(0, 0, 0, 0.02);
+  --sort-btn-bg: rgba(0, 0, 0, 0.03);
+  --sort-btn-border: rgba(0, 0, 0, 0.08);
+  --sort-btn-hover: rgba(0, 0, 0, 0.06);
+  --pagination-hover: rgba(0, 0, 0, 0.05);
 }
 
 @theme inline {
@@ -12,15 +113,495 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans, 'Inter', system-ui, -apple-system, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   GLASS CARD
+   ============================================ */
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.light .glass-card {
+  background: var(--card-bg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* ============================================
+   CUSTOM SELECT
+   ============================================ */
+
+.select-trigger {
+  background: var(--select-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.select-trigger-open {
+  background: var(--select-bg);
+}
+
+.select-dropdown {
+  background: var(--select-dropdown-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.light .select-dropdown {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1), 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.dark .select-dropdown,
+:root .select-dropdown {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.select-option {
+  color: var(--text-secondary);
+}
+
+.select-option:hover {
+  background: var(--select-option-hover);
+  color: var(--text-primary);
+}
+
+.select-option-active {
+  background: var(--select-option-active-bg);
+  color: var(--select-option-active-text);
+}
+
+.select-option-active:hover {
+  background: var(--select-option-active-bg);
+}
+
+@keyframes dropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dropdown {
+  animation: dropdown 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Custom dropdown scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 2px;
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+
+.modal-backdrop {
+  background: var(--modal-backdrop);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.modal-card {
+  background: var(--modal-card-bg);
+  border-color: var(--modal-card-border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.light .modal-card {
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.dark .modal-card,
+:root .modal-card {
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-close-btn:hover {
+  background: var(--modal-close-hover);
+}
+
+/* Floating gradient orbs */
+.modal-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+}
+
+.modal-orb-1 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.5), transparent 70%);
+  top: -80px;
+  right: -60px;
+  animation: orbFloat1 6s ease-in-out infinite;
+}
+
+.modal-orb-2 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.4), transparent 70%);
+  bottom: -60px;
+  left: -40px;
+  animation: orbFloat2 8s ease-in-out infinite;
+}
+
+.modal-orb-3 {
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.3), transparent 70%);
+  top: 30%;
+  left: 50%;
+  animation: orbFloat3 7s ease-in-out infinite;
+}
+
+.light .modal-orb {
+  opacity: 0.2;
+}
+
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-20px, 15px); }
+}
+
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(15px, -20px); }
+}
+
+@keyframes orbFloat3 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-10px, -12px); }
+}
+
+/* ============================================
+   LIGHT MODE — COMPREHENSIVE OVERRIDES
+   ============================================ */
+
+/* Borders — override all white/alpha borders */
+.light [class*="border-white"] {
+  border-color: var(--divider) !important;
+}
+
+/* Text overrides for light mode */
+.light .text-white {
+  color: var(--text-primary);
+}
+
+.light .text-slate-300 {
+  color: #475569;
+}
+
+.light .text-slate-400 {
+  color: #64748b;
+}
+
+.light .text-slate-500 {
+  color: #94a3b8;
+}
+
+.light .text-slate-600 {
+  color: #94a3b8;
+}
+
+/* Hover overrides */
+.light .hover\:text-white:hover {
+  color: var(--text-primary) !important;
+}
+
+.light .hover\:text-slate-200:hover {
+  color: #1e293b !important;
+}
+
+.light .hover\:text-slate-300:hover {
+  color: #334155 !important;
+}
+
+/* Background overrides */
+.light [class*="bg-white/[0.04]"],
+.light [class*="bg-white/[0.06]"] {
+  background-color: var(--sort-btn-bg) !important;
+}
+
+.light [class*="hover:bg-white"][class*="hover"]:hover {
+  background-color: var(--sort-btn-hover) !important;
+}
+
+/* Sidebar active nav colors in light */
+.light .bg-gradient-to-r.from-violet-500\/15 {
+  background: linear-gradient(to right, rgba(139, 92, 246, 0.1), rgba(168, 85, 247, 0.06));
+}
+
+/* Input and select light mode */
+.light input,
+.light select,
+.light textarea {
+  background: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--text-primary) !important;
+}
+
+.light input:focus,
+.light select:focus,
+.light textarea:focus {
+  border-color: rgba(139, 92, 246, 0.5) !important;
+}
+
+.light input::placeholder {
+  color: #94a3b8 !important;
+}
+
+.light select option {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+/* Table overrides */
+.light th {
+  color: #64748b;
+}
+
+.light tr:hover {
+  background: var(--hover-row);
+}
+
+.light td {
+  border-color: var(--divider);
+}
+
+.light .divide-white\/\[0\.04\] > * + * {
+  border-color: var(--divider);
+}
+
+/* Light mode badge adjustments — make them more vivid */
+.light .bg-emerald-500\/15 {
+  background-color: rgba(34, 197, 94, 0.1);
+}
+
+.light .bg-rose-500\/15 {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.light .bg-violet-500\/15 {
+  background-color: rgba(139, 92, 246, 0.1);
+}
+
+.light .bg-slate-500\/15 {
+  background-color: rgba(100, 116, 139, 0.1);
+}
+
+.light .bg-amber-500\/15 {
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+/* Light mode accent text adjustments for contrast */
+.light .text-emerald-400 {
+  color: #059669;
+}
+
+.light .text-rose-400 {
+  color: #e11d48;
+}
+
+.light .text-violet-400 {
+  color: #7c3aed;
+}
+
+.light .text-amber-400 {
+  color: #d97706;
+}
+
+.light .text-cyan-400 {
+  color: #0891b2;
+}
+
+/* Pagination in light */
+.light .bg-violet-500\/20 {
+  background-color: rgba(139, 92, 246, 0.1);
+}
+
+/* Button secondary light */
+.light .bg-white\/\[0\.06\] {
+  background-color: var(--btn-secondary-bg) !important;
+}
+
+/* Card hover shadow light */
+.light .hover\:shadow-purple-500\/5:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.25);
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-in {
+  animation: fadeIn 0.2s ease-out both;
+}
+
+.animate-modal {
+  animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ============================================
+   RECHARTS OVERRIDES
+   ============================================ */
+
+.recharts-cartesian-grid-bg {
+  fill: transparent;
+}
+
+.recharts-sector {
+  transition: all 0.2s ease;
+}
+
+.recharts-active-dot circle {
+  filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.5));
+}
+
+/* Light mode chart tooltip */
+.light .glass-card {
+  background: var(--card-bg);
+}
+
+/* ============================================
+   SELECTION
+   ============================================ */
+
+::selection {
+  background: rgba(139, 92, 246, 0.3);
+  color: #f1f5f9;
+}
+
+.light ::selection {
+  background: rgba(139, 92, 246, 0.2);
+  color: #0f172a;
+}
+
+/* ============================================
+   INPUT DATE PICKER
+   ============================================ */
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.6);
+  cursor: pointer;
+}
+
+.light input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
+}
+
+/* ============================================
+   FOCUS RING
+   ============================================ */
+
+*:focus-visible {
+  outline: 2px solid rgba(139, 92, 246, 0.5);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ============================================
+   TRANSITION SMOOTHING
+   ============================================ */
+
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body,
+.glass-card,
+.select-trigger,
+.select-dropdown,
+.modal-card,
+.modal-backdrop {
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
